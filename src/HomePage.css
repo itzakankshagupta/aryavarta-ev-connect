@@ -1,0 +1,451 @@
+@import "leaflet/dist/leaflet.css";
+
+.home-page {
+  min-height: 100vh;
+  width: 100%;
+  background:
+    radial-gradient(circle at 50% 65%, rgba(34, 231, 255, 0.08), transparent 35%),
+    radial-gradient(circle at top, rgba(11, 26, 46, 0.6), transparent 40%),
+    /* Pure premium charcoal base tone */
+    linear-gradient(180deg, #070f1a 0%, #0b1320 55%, #090e17 100%);
+  color: white;
+  padding-bottom: 60px;
+}
+
+.map-hero {
+  width: 100%;
+  padding: 24px 20px 0;
+  box-sizing: border-box;
+}
+
+.map-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(34, 231, 255, 0.25);
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.45);
+  background: rgba(17, 26, 46, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.leaflet-map {
+  width: 100%;
+  height: 430px;
+  min-height: 430px;
+  display: block;
+}
+
+.gps-floating-btn {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #1a73e8;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+}
+
+.gps-floating-btn:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.gps-floating-btn:active {
+  transform: scale(0.97);
+}
+
+.gps-floating-btn:disabled {
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+.gps-icon {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.gps-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #d0d7de;
+  border-top-color: #1a73e8;
+  border-radius: 50%;
+  animation: gps-spin 0.8s linear infinite;
+}
+
+@keyframes gps-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.search-section {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 34px 20px 10px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.search-section h1 {
+  font-size: 58px;
+  line-height: 1.08;
+  margin: 0 0 10px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.search-section h1 span {
+  color: #22e7ff;
+}
+
+.search-section p {
+  font-size: 18px;
+  color: #d7e5f1;
+  margin: 0 0 26px;
+}
+
+.search-box {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(17, 26, 46, 0.65);
+  border: 1px solid rgba(34, 231, 255, 0.35);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px 20px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 16px;
+}
+
+.search-box input::placeholder {
+  color: #c0cede;
+}
+
+.search-box button {
+  padding: 14px 32px;
+  border: none;
+  background: linear-gradient(90deg, #19d8ff, #20f0c8);
+  color: #041018;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 999px;
+  margin: 6px;
+  min-width: 130px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.search-box button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(32, 240, 200, 0.3);
+}
+
+.location-error {
+  margin-top: 12px;
+  color: #ffb3b3;
+  font-size: 14px;
+}
+
+.popup-card {
+  color: #111;
+  min-width: 180px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.station-results {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 30px 20px 60px;
+  box-sizing: border-box;
+}
+
+.station-results h2 {
+  font-size: 34px;
+  margin: 0 0 24px;
+  text-align: left;
+}
+
+.no-results {
+  text-align: center;
+  color: #d7e5f1;
+}
+
+.station-grid,
+.stations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+
+.station-card {
+  background: linear-gradient(
+    180deg,
+    rgba(17, 26, 46, 0.85) 0%,
+    rgba(11, 19, 32, 0.95) 100%
+  );
+  border: 1px solid rgba(34, 231, 255, 0.22);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.station-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(34, 231, 255, 0.5);
+  box-shadow: 0 25px 50px rgba(34, 231, 255, 0.15);
+}
+
+.station-card h3 {
+  color: #22e7ff;
+  font-size: 20px;
+  margin-bottom: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.station-card p {
+  margin-bottom: 10px;
+  color: #cbd5e1;
+  line-height: 1.55;
+  font-size: 15px;
+}
+
+.slot-box {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.slot-box label {
+  display: block;
+  margin-bottom: 10px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.slot-box select {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  background: #111a2e;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  appearance: none;
+}
+
+.station-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.reserve-btn,
+.direction-btn {
+  flex: 1;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 16px;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 16px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.reserve-btn:hover,
+.direction-btn:hover {
+  transform: translateY(-1px);
+}
+
+.reserve-btn {
+  background: linear-gradient(90deg, #19d8ff, #20f0c8);
+  color: #041018;
+  box-shadow: 0 8px 18px rgba(25, 216, 255, 0.22);
+}
+
+.direction-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.booking-popup {
+  position: fixed;
+  top: 25px;
+  right: 25px;
+  background: #19d8ff;
+  color: #041018;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+  z-index: 9999;
+}
+
+.user-location-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+.user-location-dot-wrap {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+
+.user-location-ping {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(66, 133, 244, 0.28);
+  animation: user-location-pulse 1.8s infinite;
+}
+
+.user-location-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #4285f4;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+@keyframes user-location-pulse {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.95;
+  }
+  70% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 992px) {
+  .search-section h1 {
+    font-size: 46px;
+  }
+
+  .station-grid,
+  .stations-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .map-hero {
+    padding: 16px 12px 0;
+  }
+
+  .map-wrapper {
+    border-radius: 20px;
+  }
+
+  .leaflet-map {
+    min-height: 280px;
+    height: 280px;
+  }
+
+  .gps-floating-btn {
+    right: 12px;
+    bottom: 12px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .gps-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .search-section {
+    padding: 24px 12px 10px;
+  }
+
+  .search-section h1 {
+    font-size: 36px;
+  }
+
+  .search-section p {
+    font-size: 14px;
+  }
+
+  .search-box {
+    flex-direction: column;
+    border-radius: 20px;
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .search-box input {
+    width: 100%;
+  }
+
+  .search-box button {
+    width: 100%;
+    margin: 0;
+  }
+
+  .station-results {
+    padding: 24px 12px 50px;
+  }
+
+  .station-grid,
+  .stations-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .station-actions {
+    flex-direction: column;
+  }
+
+  .slot-box {
+    padding: 14px;
+  }
+}
